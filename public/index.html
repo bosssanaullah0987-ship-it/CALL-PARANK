@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<title>PRANK CALL PRO</title>
+<link rel="manifest" href="./manifest.json">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b1118;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 450px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+header {
+  text-align: center;
+  color: #10b981;
+  padding: 15px;
+}
+
+.card {
+  background: #131c27;
+  border: 1px solid #243344;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  color: #cbd5e1;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 7px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0a1017;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #10b981;
+  color: #052e16;
+  font-weight: bold;
+}
+
+#status {
+  margin-top: 15px;
+  color: #34d399;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<main>
+<header>
+  <div style="font-size:45px">📞</div>
+  <h1>PRANK CALL PRO</h1>
+  <p>Consent-based Call Testing</p>
+</header>
+
+<section class="card">
+  <h3>কল সেটআপ</h3>
+
+  <label>প্রাপকের বাংলাদেশি নম্বর</label>
+  <input
+    id="phone"
+    type="tel"
+    placeholder="+8801XXXXXXXXX"
+  >
+
+  <label>প্রাপকের সম্মতি</label>
+  <label>
+    <input
+      id="consent"
+      type="checkbox"
+      style="width:auto"
+    >
+    প্রাপক পরীক্ষামূলক কল পেতে সম্মতি দিয়েছেন।
+  </label>
+
+  <button id="callButton">পরীক্ষামূলক কলের অনুরোধ</button>
+
+  <div id="status">প্রস্তুত আছে।</div>
+</section>
+</main>
+
+<script>
+const button = document.getElementById("callButton");
+const statusBox = document.getElementById("status");
+
+button.addEventListener("click", async () => {
+  const phone = document.getElementById("phone").value.trim();
+  const consent = document.getElementById("consent").checked;
+
+  if (!/^\+8801[3-9]\d{8}$/.test(phone)) {
+    statusBox.textContent = "সঠিক বাংলাদেশি নম্বর দিন।";
+    return;
+  }
+
+  if (!consent) {
+    statusBox.textContent = "প্রাপকের সম্মতি প্রয়োজন।";
+    return;
+  }
+
+  statusBox.textContent =
+    "এই ডেমো ইন্টারফেসে API Key নিরাপদভাবে যুক্ত না হওয়া পর্যন্ত কল পাঠানো বন্ধ আছে।";
+
+  button.disabled = true;
+  button.textContent = "সাময়িকভাবে বন্ধ";
+
+});
+</script>
+</body>
+</html>
